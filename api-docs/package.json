@@ -18,7 +18,7 @@
     "dotenv": "^10.0.0",
     "eleventy-plugin-toc": "^1.1.0",
     "fast-safe-stringify": "^2.0.7",
-    "html-minifier": "^4.0.0",
+    "html-minifier": "^5.0.1",
     "imagesloaded": "^4.1.4",
     "jquery": "^3.6.0",
     "jsdom": "^16.6.0",

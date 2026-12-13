@@ -57,11 +57,13 @@ class TagLinkRepo extends AbstractLinkedEntityRepo<TagLink, Tag> {
      * build exists criteria for the linkedId and tag list
      */
     DetachedCriteria buildExistsCriteria(List tagList, Class linkedEntityClazz, String linkedIdJoinProperty){
+        // TagLink's id is composite, so .id() is not used. Project one column:
+        // an empty select list becomes "select from ...", which SQL Server rejects.
         return TagLink.query {
             eqProperty("linkedId", linkedIdJoinProperty)
             eq("linkedEntity", getLinkedEntityName(linkedEntityClazz))
             inList('tag.id', Transform.toLongList(tagList))
-        }
+        }.property('linkedId')
     }
 
     /**

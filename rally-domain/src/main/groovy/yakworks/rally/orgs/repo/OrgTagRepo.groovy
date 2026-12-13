@@ -73,10 +73,13 @@ class OrgTagRepo extends AbstractLinkedEntityRepo<OrgTag, Tag> {
      * build exists criteria for the linkedId and tag list
      */
     DetachedCriteria buildExistsCriteria(List tagList, String linkedId = 'org_.id'){
+        // OrgTag's id is composite, so .id() is not used. Project one column:
+        // Grails still sets a projection when this list is empty, and Hibernate
+        // then emits "select from ...", which SQL Server rejects.
         return query([:]){
             eqProperty("linkedId", linkedId)
             inList('tag.id', Transform.toLongList(tagList))
-        }//.id()
+        }.property('linkedId')
     }
 
     /**

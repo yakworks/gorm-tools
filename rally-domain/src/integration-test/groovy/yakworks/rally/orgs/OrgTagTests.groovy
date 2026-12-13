@@ -314,7 +314,7 @@ class OrgTagTests extends Specification implements DomainIntTest {
         queryInfo.query.trim() == strip("""
             SELECT DISTINCT org FROM yakworks.rally.orgs.model.Org AS org
             WHERE EXISTS (
-            SELECT DISTINCT orgTag0 FROM yakworks.rally.orgs.model.OrgTag orgTag0
+            SELECT orgTag0.linkedId as linkedId FROM yakworks.rally.orgs.model.OrgTag orgTag0
             WHERE orgTag0.linkedId = org.id AND orgTag0.tag.id IN (:p1,:p2)
             )
         """)
@@ -396,7 +396,7 @@ class OrgTagTests extends Specification implements DomainIntTest {
         queryInfo.query.trim() == strip("""
             SELECT DISTINCT someOrgAlias FROM yakworks.rally.orgs.model.Org AS someOrgAlias
             WHERE EXISTS (
-            SELECT DISTINCT orgTag0 FROM yakworks.rally.orgs.model.OrgTag orgTag0
+            SELECT orgTag0.linkedId as linkedId FROM yakworks.rally.orgs.model.OrgTag orgTag0
             WHERE orgTag0.linkedId = someOrgAlias.id AND orgTag0.tag.id IN (:p1,:p2)
             )
         """)

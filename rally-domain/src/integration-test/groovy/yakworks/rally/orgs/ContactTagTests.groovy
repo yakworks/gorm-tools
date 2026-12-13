@@ -149,7 +149,7 @@ class ContactTagTests extends Specification implements DomainIntTest {
         compareQuery(queryInfo.where, """
             contact.name like :p1
             AND NOT (contact.org.name like :p2
-            OR EXISTS ( SELECT DISTINCT tagLink2 FROM yakworks.rally.tag.model.TagLink tagLink2
+            OR EXISTS ( SELECT tagLink2.linkedId as linkedId FROM yakworks.rally.tag.model.TagLink tagLink2
             WHERE tagLink2.linkedId = contact.id AND tagLink2.linkedEntity=:p3 AND tagLink2.tag.id IN (:p4,:p5) ) )
             AND contact.editedDate <= :p6
         """)

@@ -47,7 +47,7 @@ class OrgConstraintsSpec extends Specification implements GormHibernateTest, Sec
         ['editedBy','createdBy', 'editedDate','createdDate'].each {
             assert org.hasProperty(it)
             def conProp = oProps[it]
-            conProp.metaConstraints["bindable"] == false
+            assert conProp.metaConstraints["bindable"] == false
             assert !conProp.nullable
             assert !conProp.editable
         }

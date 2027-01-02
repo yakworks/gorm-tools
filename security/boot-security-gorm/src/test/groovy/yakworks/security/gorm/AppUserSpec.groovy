@@ -106,7 +106,7 @@ class AppUserSpec extends Specification implements GormHibernateTest, SecurityTe
         ['editedBy','createdBy', 'editedDate','createdDate'].each {
             assert con.hasProperty(it)
             def conProp = conProps[it]
-            conProp.metaConstraints["bindable"] == false
+            assert conProp.metaConstraints["bindable"] == false
             assert conProp.nullable == false
             assert !conProp.editable
         }

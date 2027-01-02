@@ -35,7 +35,7 @@ class AuditStampAnnSpec extends Specification implements GormHibernateTest, Secu
         ['editedBy','createdBy', 'editedDate','createdDate'].each {
             assert con.hasProperty(it)
             def conProp = conProps[it]
-            conProp.metaConstraints["bindable"] == false
+            assert conProp.metaConstraints["bindable"] == false
             assert !conProp.nullable
             assert !conProp.editable
         }
@@ -58,7 +58,7 @@ class AuditStampAnnSpec extends Specification implements GormHibernateTest, Secu
         ['editedBy','createdBy', 'editedDate','createdDate'].each {
             assert con.hasProperty(it)
             def conProp = conProps[it]
-            conProp.metaConstraints["bindable"] == false
+            assert conProp.metaConstraints["bindable"] == false
             assert !conProp.nullable
             assert !conProp.editable
         }
